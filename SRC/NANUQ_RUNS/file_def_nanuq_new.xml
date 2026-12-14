@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+
+<file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="6h" split_freq="1d" min_digits="4">
+
+
+<file_group id="1h" output_freq="1h"  output_level="10" enabled=".true." >  <!-- 1h files -->
+
+  <file id="file21" name_suffix="_icemod" description="ice variables" enabled=".false." >
+    <!-- general -->
+    <field field_ref="iceconc"        name="siconc"     operation="average" />
+    <field field_ref="icevolu"        name="sivolu"     operation="average" />
+    <field field_ref="uice"           name="u_ice"      operation="average" />
+    <field field_ref="vice"           name="v_ice"      operation="average" />
+    <field field_ref="icedmgt"        name="damage-t"   operation="average" />
+    <field field_ref="icedmgf"        name="damage-f"   operation="average" />
+
+    <!-- Transfer coefficients (over ice and ocean) -->
+    <field field_ref="Cd_ice"         name="Cd_ice"     operation="average" />
+    <field field_ref="Ch_ice"         name="Ch_ice"     operation="average" />
+    <field field_ref="Ce_ice"         name="Ce_ice"     operation="average" />
+    <field field_ref="Cd_oce"         name="Cd_oce"     operation="average" />
+    <field field_ref="Ch_oce"         name="Ch_oce"     operation="average" />
+    <field field_ref="Ce_oce"         name="Ce_oce"     operation="average" />
+
+    <!-- Surface fluxes -->
+    <field field_ref="qns_ice"        name="qns_ice"     operation="average" />
+    <field field_ref="qns_oce"        name="qns_oce"     operation="average" />
+    <field field_ref="qemp_ice"       name="qemp_ice"    operation="average" />
+    <field field_ref="qemp_oce"       name="qemp_oce"    operation="average" />
+    <field field_ref="qsr_ice"        name="qsr_ice"     operation="average" />
+    <field field_ref="qsr_oce"        name="qsr_oce"     operation="average" />
+    <field field_ref="qlw_ice"        name="qlw_ice"     operation="average" />
+    <field field_ref="qlw_oce"        name="qlw_oce"     operation="average" />
+    <field field_ref="hfxldmelt"      name="hfxldmelt"   operation="average" />
+    <field field_ref="hfxldgrow"      name="hfxldgrow"   operation="average" />
+    <field field_ref="vfxice"         name="vfxice"      operation="average" />
+    <field field_ref="vfxthin"        name="vfxthin"     operation="average" />
+    <field field_ref="vfxlam"         name="vfxlam"      operation="average" />
+    <field field_ref="wnd_x"          name="wnd_x"       operation="average" />
+    <field field_ref="wnd_y"          name="wnd_y"       operation="average" />
+    <field field_ref="theta_zt"       name="theta_zt"    operation="average" />
+</file>
+
+</file_group>
+
+
+
+  <file_group id="3h" output_freq="3h"  output_level="10" >  <!-- 3h files, 3-hourly averages -->
+
+    <file id="file31" name_suffix="_icemod" description="ice variables" enabled=".true." >
+      <!-- general -->
+      <field field_ref="iceconc"          name="siconc"   operation="average" />
+      <field field_ref="icevolu"          name="sivolu"   operation="average" />
+      <field field_ref="icethic"          name="sithic"   operation="average" />
+      <field field_ref="snwvolu"          name="snvolu"   operation="average" />
+      <field field_ref="icesalt"          name="sisali"   operation="average" />
+
+      <!-- FIELDS received by the Ocean model NANUQ is coupled to: -->
+      <field field_ref="sst_m"              operation="average" />
+      <field field_ref="sss_m"              operation="average" />
+      <field field_ref="ssh_m"              operation="average" />
+      <field field_ref="ssu_m"              operation="average" />
+      <field field_ref="ssv_m"              operation="average" />
+      <!-- -->
+      <field field_ref="e3t_m"              operation="average" />
+      <field field_ref="frq_m"              operation="average" />
+
+      <!-- rheology -->
+      <!-- Traditional C-grid location: -->
+      <field field_ref="icedmgt"     name="damage-t"    operation="average" />
+      <field field_ref="icedivt"     name="sidive-t"    operation="average" />
+      <field field_ref="iceshrf"     name="sishear-f"   operation="average" />
+      <field field_ref="icevorf"     name="sivort-f"    operation="average" />
+      <field field_ref="iceshet"     name="simxshr-t"   operation="average" />
+      <field field_ref="icedeft"     name="sidefo-t"    operation="average" />
+      <!-- F-centric C-grid location: -->
+      <field field_ref="icedmgf"     name="damage-f"    operation="average" />
+      <field field_ref="icedivf"     name="sidive-f"    operation="average" />
+      <field field_ref="iceshrt"     name="sishear-t"   operation="average" />
+      <field field_ref="icevort"     name="sivort-t"    operation="average" />
+      <field field_ref="iceshef"     name="simxshr-f"   operation="average" />
+      <field field_ref="icedeff"     name="sidefo-f"    operation="average" />
+      <!--
+          <field field_ref="zelaf"       name="zelaf"       operation="average" />
+          <field field_ref="zmulf"       name="zmulf"       operation="average" />
+      -->
+
+      <!-- thermo -->
+      <field field_ref="icetemp"          name="sitemp" operation="average" />
+      <field field_ref="icettop"          name="sittop" operation="average" />
+      <field field_ref="icetbot"          name="sitbot" operation="average" />
+      <field field_ref="snwtemp"          name="sntemp" operation="average" />
+
+      <!-- momentum -->
+      <field field_ref="uice"             name="u_ice-u"   operation="average" />
+      <field field_ref="vice"             name="v_ice-v"   operation="average" />
+      <field field_ref="icevel"           name="sivelo-t"  operation="average" />
+      <!-- -->
+
+      <!-- stress tensors -->
+      <field field_ref="normstr"     name="ice_sigI-t"  operation="average" />
+      <field field_ref="sheastr"     name="ice_sigII-t" operation="average" />
+
+      <!-- ice-atmosphere and ice-ocean stresses -->
+      <field field_ref="taum_ai"                         operation="average" />
+      <field field_ref="utau_ai"                         operation="average" />
+      <field field_ref="vtau_ai"                         operation="average" />
+      <field field_ref="taum_oi"                         operation="average" />
+      <field field_ref="utau_oi"                         operation="average" />
+      <field field_ref="vtau_oi"                         operation="average" />
+      <!-- -->
+
+      <!-- heat fluxes -->
+      <field field_ref="qt_ice"           name="qt_ice"   operation="average"  />
+      <field field_ref="qsr_ice"          name="qsr_ice"  operation="average"  />
+      <field field_ref="qns_ice"          name="qns_ice"  operation="average"  />
+
+    </file>
+
+  </file_group>
+
+
+
+  <file_group id="1d" output_freq="1d"  output_level="10" >  <!-- 1d files -->
+
+    <file id="file41" name_suffix="_icemod" description="ice variables" enabled=".true." >
+
+      <!-- general -->
+      <field field_ref="iceconc"          name="siconc"   operation="average" />
+      <field field_ref="icevolu"          name="sivolu"   operation="average" />
+      <field field_ref="icethic"          name="sithic"   operation="average" />
+      <field field_ref="snwvolu"          name="snvolu"   operation="average" />
+      <field field_ref="icesalt"          name="sisali"   operation="average" />
+
+      <!-- FIELDS received by the Ocean model NANUQ is coupled to: -->
+      <field field_ref="sst_m"              operation="average" />
+      <field field_ref="sss_m"              operation="average" />
+      <field field_ref="ssh_m"              operation="average" />
+      <field field_ref="ssu_m"              operation="average" />
+      <field field_ref="ssv_m"              operation="average" />
+      <!-- -->
+      <field field_ref="e3t_m"              operation="average" />
+      <field field_ref="frq_m"              operation="average" />
+
+      <!-- rheology -->
+      <!-- Traditional C-grid location: -->
+      <field field_ref="icedmgt"     name="damage-t"    operation="average" />
+      <field field_ref="icedivt"     name="sidive-t"    operation="average" />
+      <field field_ref="iceshrf"     name="sishear-f"   operation="average" />
+      <field field_ref="icevorf"     name="sivort-f"    operation="average" />
+      <field field_ref="iceshet"     name="simxshr-t"   operation="average" />
+      <field field_ref="icedeft"     name="sidefo-t"    operation="average" />
+      <!-- F-centric C-grid location: -->
+      <field field_ref="icedmgf"     name="damage-f"    operation="average" />
+      <field field_ref="icedivf"     name="sidive-f"    operation="average" />
+      <field field_ref="iceshrt"     name="sishear-t"   operation="average" />
+      <field field_ref="icevort"     name="sivort-t"    operation="average" />
+      <field field_ref="iceshef"     name="simxshr-f"   operation="average" />
+      <field field_ref="icedeff"     name="sidefo-f"    operation="average" />
+      <!-- -->
+
+      <!-- thermo -->
+      <field field_ref="icetemp"          name="sitemp" operation="average" />
+      <field field_ref="icettop"          name="sittop" operation="average" />
+      <field field_ref="icetbot"          name="sitbot" operation="average" />
+      <field field_ref="snwtemp"          name="sntemp" operation="average" />
+
+      <!-- momentum -->
+      <field field_ref="uice"             name="u_ice-u"   operation="average" />
+      <field field_ref="vice"             name="v_ice-v"   operation="average" />
+      <field field_ref="icevel"           name="sivelo-t"  operation="average" />
+      <!-- -->
+
+      <!-- stress tensors -->
+      <field field_ref="normstr"     name="ice_sigI-t"  operation="average" />
+      <field field_ref="sheastr"     name="ice_sigII-t" operation="average" />
+
+      <!-- ice-atmosphere and ice-ocean stresses -->
+      <field field_ref="taum_ai"                         operation="average" />
+      <field field_ref="utau_ai"                         operation="average" />
+      <field field_ref="vtau_ai"                         operation="average" />
+      <field field_ref="taum_oi"                         operation="average" />
+      <field field_ref="utau_oi"                         operation="average" />
+      <field field_ref="vtau_oi"                         operation="average" />
+      <!-- -->
+
+      <!-- heat fluxes -->
+      <field field_ref="qt_ice"           name="qt_ice"   operation="average"  />
+      <field field_ref="qsr_ice"          name="qsr_ice"  operation="average"  />
+      <field field_ref="qns_ice"          name="qns_ice"  operation="average"  />
+
+    </file>
+
+  </file_group>
+
+
+<!-- ======================== ABL OUTPUT FILES ==================== -->
+
+  <!-- 1d ABL averaged outputs -->
+  <file_group id="1d_abl" output_freq="1d"  output_level="10" enabled=".TRUE.">
+    <file id="file118" name_suffix="_ABL" description="ABL 1D daily averaged variables" enabled=".true.">
+      <field field_ref="u_abl"      name="u_abl"  operation="average" />
+      <field field_ref="v_abl"      name="v_abl"  operation="average" />
+      <field field_ref="t_abl"      name="t_abl"  operation="average" />
+      <field field_ref="q_abl"      name="q_abl"  operation="average" />
+      <field field_ref="pblh"       name="pblh"   operation="average" />
+    </file>
+  </file_group>
+
+  <!-- 1h ABL averaged outputs : DISABLED -->
+  <file_group id="1h_abl" output_freq="1h"  output_level="10" enabled=".FALSE.">
+    <file id="file119" name_suffix="_ABL" description="ABL 1H hourly averaged variables" enabled=".false.">
+      <field field_ref="uz1_abl"   name="u_abl"  operation="average" />
+      <field field_ref="vz1_abl"   name="v_abl"  operation="average" />
+      <field field_ref="tz1_abl"   name="t_abl"  operation="average" />
+      <field field_ref="qz1_abl"   name="q_abl"  operation="average" />
+      <field field_ref="pblh"      name="pblh"   operation="average" />
+    </file>
+  </file_group>
+
+  <!-- 6h ABL instant outputs : DISABLED -->
+  <file_group id="6h_abl" output_freq="6h"  output_level="10" enabled=".FALSE.">
+    <file id="file120" name_suffix="_ABL" description="ABL 6H instant variables" enabled=".false.">
+      <field field_ref="u_abl"      name="u_abl"  operation="instant" freq_op="6h"/>
+      <field field_ref="v_abl"      name="v_abl"  operation="instant" freq_op="6h"/>
+      <field field_ref="t_abl"      name="t_abl"  operation="instant" freq_op="6h"/>
+      <field field_ref="q_abl"      name="q_abl"  operation="instant" freq_op="6h"/>
+      <field field_ref="pblh"       name="pblh"   operation="instant" freq_op="6h"/>
+      <field field_ref="u_geo"      name="u_geo"  operation="instant" freq_op="6h"/>
+      <field field_ref="v_geo"      name="v_geo"  operation="instant" freq_op="6h"/>
+    </file>
+  </file_group>
+
+  <!-- 3h ABL averaged outputs (same as the daily group, 3-hourly averaging) -->
+  <file_group id="3h_abl" output_freq="3h"  output_level="10" enabled=".TRUE.">
+    <file id="file121" name_suffix="_ABL" description="ABL 3H averaged variables" enabled=".true.">
+      <field field_ref="u_abl"      name="u_abl"  operation="average" />
+      <field field_ref="v_abl"      name="v_abl"  operation="average" />
+      <field field_ref="t_abl"      name="t_abl"  operation="average" />
+      <field field_ref="q_abl"      name="q_abl"  operation="average" />
+      <field field_ref="pblh"       name="pblh"   operation="average" />
+    </file>
+  </file_group>
+
+
+</file_definition>
